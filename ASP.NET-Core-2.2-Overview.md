@@ -6,9 +6,22 @@ An ASP.NET Core app is a **console app** that creates a web server in its *Progr
 ### Startup
 
 WebHostBuilder specifies the *Startup class*, which has two methods to **configure services** and to **compose request pipeline**.
+
+The host provides services are available to the Startup class constructor. The app adds additional services via ConfigureServices. Both the host and app services are then available in Configure and throughout the app
+A common use of dependency injection into the Startup class is to inject:
+
+ - IHostingEnvironment to configure services by environment.
+ - IConfigurationBuilder to read configuration.
+ - ILoggerFactory to create a logger in Startup.ConfigureServices
+
+**An alternative to injecting IHostingEnvironment** is to use a conventions-based approach. When the app defines separate Startup classes for different environments (for example, **StartupDevelopment**), the appropriate Startup class is selected at runtime
+
+** To configure services and the request processing pipeline without using a Startup class, call ConfigureServices and Configure convenience methods on the host builder.** Reference: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-2.2 
+
 ```
 public class Startup
 {
+
     // This method gets called by the runtime. Use this method
     // to add services to the container.
     public void ConfigureServices(IServiceCollection services)
@@ -23,7 +36,10 @@ public class Startup
 }
 ```
 
-#### ConfigureServices is optional method.
+ - **ConfigureServices is optional** method Called by the host **before** the Configure method.
+
+ - Adding services to the service container makes them **available within the app** and **in the Configure method**
+ - Additional services, such as IHostingEnvironment and ILoggerFactory, may also be specified in the Configure method signature
 
 ### Content Root - base path of the app. root of any content.
 
