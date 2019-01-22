@@ -60,7 +60,12 @@ ASP.NET Core supports *Development, Staging, Production* environments by default
 
 *IHostingEnvironment reference* injected into the Configure method has methods like
 ```
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+...
 env.IsDevelopment()
 nv.IsStaging() 
 env.IsProduction()
 env.IsEnvironment("Staging_2")
+}
+```
