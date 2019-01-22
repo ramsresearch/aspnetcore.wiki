@@ -1,13 +1,13 @@
 
 ### Program startup
 
-An ASP.NET Core app is a **console app** that creates a web server in its *Program.Main* method. Main method invokes **WebHost.CreateDefaultBuilder**, which creates a *webhost*. The builder has methods to define web server(UseKestrel) and the startup(UseStartup). The Build and Run method of IWebHost then hosts the app.
+An ASP.NET Core app is a **console app** that creates a web server in its **Program.Main** method. Main method invokes **WebHost.CreateDefaultBuilder**, which creates a **webhost**. The builder has methods to define web server(UseKestrel) and the startup(UseStartup). The Build and Run method of IWebHost then hosts the app.
 
 ### Startup
 
 WebHostBuilder specifies the *Startup class*, which has two methods to **configure services** and to **compose request pipeline**.
 
-The host provides services are available to the Startup class constructor. The app adds additional services via ConfigureServices. Both the host and app services are then available in Configure and throughout the app
+**The host provides services are available to the Startup class constructor**. The app adds additional services via ConfigureServices. **Both the host and app services are then available in Configure and throughout the app**
 A common use of dependency injection into the Startup class is to inject:
 
  - IHostingEnvironment to configure services by environment.
