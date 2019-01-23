@@ -57,7 +57,7 @@ public class IndexModel : PageModel
     MyDependency _dependency = new MyDependency();
     ...
 }
-
+```
  - To replace MyDependency with HisDependncy you need to change the code/build/release.
  - If dependency needs another dependency(** dependency graph**), they must be configured by the class.
  - Unit Testing is difficult as you can't replace the dependency with mock.
