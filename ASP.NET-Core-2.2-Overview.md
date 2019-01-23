@@ -62,6 +62,8 @@ public class IndexModel : PageModel
  - If dependency needs another dependency(** dependency graph**), they must be configured by the class.
  - Unit Testing is difficult as you can't replace the dependency with mock.
 
+It's not unusual to use dependency injection in a chained fashion. Each requested dependency in turn requests its own dependencies. The container resolves the dependencies in the graph and returns the fully resolved service. The collective set of dependencies that must be resolved is typically **referred to as a dependency tree, dependency graph, or object graph**
+
 ### Middleware
 
 ASP.NET Core composes the request pipeline using **Middleware**. They perform **ASYNC** operations. One middleware either calls the next one or terminates the request.
