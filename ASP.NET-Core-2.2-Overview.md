@@ -49,6 +49,19 @@ Contains public & static resources, CSS, JavaScript and images files.
 ### DI(services)
 ASP.NET core comes with a native DI container which supports constructor injection.
 
+#### Why do you need DI?
+Consider the following code
+```
+public class IndexModel : PageModel
+{
+    MyDependency _dependency = new MyDependency();
+    ...
+}
+
+ - To replace MyDependency with HisDependncy you need to change the code/build/release.
+ - If dependency needs another dependency(** dependency graph**), they must be configured by the class.
+ - Unit Testing is difficult as you can't replace the dependency with mock.
+
 ### Middleware
 
 ASP.NET Core composes the request pipeline using **Middleware**. They perform **ASYNC** operations. One middleware either calls the next one or terminates the request.
