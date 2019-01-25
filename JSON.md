@@ -57,3 +57,5 @@ console.log(person.childern[0])
 ```
 
 Reference: https://www.youtube.com/watch?v=wI1CWzNtE-M
+
+Javascript best practice: https://www.youtube.com/watch?v=Mus_vwhTCq0
