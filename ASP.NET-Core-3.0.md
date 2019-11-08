@@ -1,3 +1,23 @@
+## ASP.NET Core 3.0
+
+* Cross Platform, high performance framework
+* Build Web, REST APIs, IoT and Mobile backends
+* Runs on Windows, macOS and Linux
+* Deploy to Cloud or On-Premises
+
+Why Choose ASP.NET Core
+* Light-weight
+* Cross Platform
+* Architected for Testablity
+* Supports modern frontend frameworks (angular, React, Bootstrap, etc)
+* Blazor to develop WebAssemblies
+* Support for RPC using gRPC
+* Dependency Injection
+* Lightweight and high performance http pipeline
+* Ability to Host on Kestrel, IIS, Docker, Nginx, http.sys and Apache
+* Side by Side versioning
+
+
 
 ### Program startup
 
